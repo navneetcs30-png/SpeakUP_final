@@ -1,0 +1,6 @@
+{
+  "name": "SpeakUp – Master Your Communication",
+  "description": "AI-powered English communication platform for Reading, Writing, Speaking, Listening, Grammar, Vocabulary, and personal coaching from beginner to advanced.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

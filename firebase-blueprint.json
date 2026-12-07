@@ -1,0 +1,191 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private learner profile, onboarding preferences, skill mastery scores, bookmarks, and daily plan settings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "level": {
+          "type": "string",
+          "enum": ["Beginner", "Elementary", "Intermediate", "Upper Intermediate", "Advanced"]
+        },
+        "primaryGoal": { "type": "string", "maxLength": 120 },
+        "dailyMinutes": { "type": "number" },
+        "biggestChallenge": { "type": "string", "maxLength": 120 },
+        "onboardingComplete": { "type": "boolean" },
+        "hindiSupport": { "type": "boolean" },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "streakDays": { "type": "number" },
+        "lastActiveDate": { "type": "string", "maxLength": 20, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "totalPracticeMinutes": { "type": "number" },
+        "overallScore": { "type": "number" },
+        "skillScores": { "type": "object" },
+        "dailyPlanMinutes": { "type": "object" },
+        "completedLessons": { "type": "array" },
+        "savedQuotes": { "type": "array" },
+        "bookmarks": { "type": "array" },
+        "badges": { "type": "array" },
+        "remindersEnabled": { "type": "boolean" },
+        "reminderTime": { "type": "string", "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "level",
+        "primaryGoal",
+        "dailyMinutes",
+        "biggestChallenge",
+        "onboardingComplete",
+        "hindiSupport",
+        "theme",
+        "streakDays",
+        "lastActiveDate",
+        "totalPracticeMinutes",
+        "overallScore",
+        "skillScores",
+        "dailyPlanMinutes",
+        "completedLessons",
+        "savedQuotes",
+        "bookmarks",
+        "badges",
+        "remindersEnabled",
+        "reminderTime",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserVocabItem": {
+      "title": "UserVocabItem",
+      "description": "Personal saved vocabulary word with spaced-repetition intervals and collection grouping.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "word": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "ipa": { "type": "string", "maxLength": 80 },
+        "meaning": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "hindiMeaning": { "type": "string", "maxLength": 200 },
+        "partOfSpeech": { "type": "string", "maxLength": 40 },
+        "category": { "type": "string", "maxLength": 60 },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "example": { "type": "string", "maxLength": 400 },
+        "collectionName": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["learning", "reviewing", "mastered"] },
+        "repetitionCount": { "type": "number" },
+        "intervalDays": { "type": "number" },
+        "nextReviewAt": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "word",
+        "ipa",
+        "meaning",
+        "hindiMeaning",
+        "partOfSpeech",
+        "category",
+        "difficulty",
+        "example",
+        "collectionName",
+        "status",
+        "repetitionCount",
+        "intervalDays",
+        "nextReviewAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PracticeSession": {
+      "title": "PracticeSession",
+      "description": "Immutable record of a completed Reading, Writing, Speaking, Listening, Grammar, Vocabulary, or Assessment practice session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "module": {
+          "type": "string",
+          "enum": ["reading", "writing", "speaking", "listening", "grammar", "vocabulary", "assessment"]
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "level": { "type": "string", "maxLength": 40 },
+        "score": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "aiFeedbackSummary": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "module", "title", "level", "score", "durationMinutes", "aiFeedbackSummary", "createdAt"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Personal communication learning journal note written by the learner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "mood": { "type": "string", "maxLength": 40 },
+        "tags": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "content", "mood", "tags", "createdAt", "updatedAt"]
+    },
+    "DailyProgress": {
+      "title": "DailyProgress",
+      "description": "Daily communication goal completion status per calendar date.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "maxLength": 20, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "vocabDone": { "type": "boolean" },
+        "readingDone": { "type": "boolean" },
+        "writingDone": { "type": "boolean" },
+        "speakingDone": { "type": "boolean" },
+        "listeningDone": { "type": "boolean" },
+        "minutesLogged": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "date",
+        "vocabDone",
+        "readingDone",
+        "writingDone",
+        "speakingDone",
+        "listeningDone",
+        "minutesLogged",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private learner profile document keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/vocabulary/{wordId}": {
+      "schema": { "$ref": "#/entities/UserVocabItem" },
+      "description": "Learner saved vocabulary cards with spaced repetition state."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/PracticeSession" },
+      "description": "Completed practice sessions, quiz scores, and AI speaking/writing/reading feedback logs."
+    },
+    "/users/{userId}/journal/{entryId}": {
+      "schema": { "$ref": "#/entities/JournalEntry" },
+      "description": "Personal communication learning journal entries."
+    },
+    "/users/{userId}/dailyProgress/{dateId}": {
+      "schema": { "$ref": "#/entities/DailyProgress" },
+      "description": "Per-day activity completion tracking for streaks and analytics."
+    }
+  }
+}
